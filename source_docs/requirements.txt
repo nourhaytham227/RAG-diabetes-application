@@ -1,0 +1,9 @@
+fastapi
+chromadb
+uvicorn
+google-genai
+python-dotenv
+streamlit
+inngest
+pathlib
+llama-index
