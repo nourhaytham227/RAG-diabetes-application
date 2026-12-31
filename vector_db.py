@@ -57,7 +57,7 @@ def query_collection_cosine(query):
     
     for result in similarities[:N_RESULTS]:
         chunk_index = result["chunk_index"]
-        Context = Context + chunks["documents"][chunk_index] + " " + str(chunks["metadatas"][chunk_index]["source"])
+        Context = Context + chunks["documents"][chunk_index] + " | Source: " + str(chunks["metadatas"][chunk_index]["source"]+ "\n")
         
     return Context
 
@@ -82,10 +82,11 @@ collection = client.get_or_create_collection(
     embedding_function=EMBEDDING_FUNCTION
 )
 
-
-
-
-
+if __name__ == "__main__":
+    add_sources_to_collection()
+    query = "What is diabetes?"
+    context = query_collection_cosine(query)
+    print(f"Context for query '{query}':\n{context}")
 
 
 
